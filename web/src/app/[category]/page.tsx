@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Nav from "@/components/domain/Nav";
-import Playground from "@/components/domain/Playground";
+import Nav from "@/components/domain/nav/Nav";
+import Playground from "@/components/domain/playground/Playground";
 import { sectionId } from "@/lib/sections";
-import { getCategories, getSetup } from "@/app/_lib/categories";
+import { getCategories, getNavCategories, getSetup } from "@/app/_lib/categories";
 
 export function generateStaticParams() {
   return getCategories().map((category) => ({ category: sectionId(category.title) }));
@@ -12,10 +12,9 @@ type Props = { params: Promise<{ category: string }> };
 
 async function findCategory(params: Props["params"]) {
   const { category: slug } = await params;
-  const categories = getCategories();
-  const category = categories.find((c) => sectionId(c.title) === slug);
+  const category = getCategories().find((c) => sectionId(c.title) === slug);
   if (!category) throw new Error(`Unknown category "${slug}"`);
-  return { slug, categories, category };
+  return { slug, category };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -25,10 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const { slug, categories, category } = await findCategory(params);
+  const { slug, category } = await findCategory(params);
   return (
     <>
-      <Nav categories={categories} />
+      <Nav categories={getNavCategories()} />
       <Playground
         title={category.title}
         setup={getSetup()}

@@ -1,15 +1,15 @@
 import dynamic from "next/dynamic";
-import CodeBlock from "@/components/ui/CodeBlock";
-import DataFormatTable from "@/components/ui/DataFormatTable";
-import TerminalBlock from "@/components/ui/TerminalBlock";
-import MoreExamples from "@/components/domain/MoreExamples";
-import RunnableCode from "@/components/domain/RunnableCode";
+import CodeBlock from "@/components/ui/code-block/CodeBlock";
+import DataFormatTable from "@/components/ui/data-format-table/DataFormatTable";
+import TerminalBlock from "@/components/ui/terminal-block/TerminalBlock";
+import MoreExamples from "@/components/domain/more-examples/MoreExamples";
+import RunnableCode from "@/components/domain/runnable-code/RunnableCode";
 import { exampleSetup } from "@/lib/exampleSetup";
 import { useDarkMode } from "@/lib/darkMode";
-import { sectionId, type Example, type PlotSectionData, type SetupCell } from "@/lib/sections";
+import { sectionId, type DataFormat, type Example, type PlotSectionData, type SetupCell } from "@/lib/sections";
 
 // Only the Tools page shows a skill; keeps react-markdown out of every other page bundle.
-const SkillViewer = dynamic(() => import("@/components/domain/SkillViewer"));
+const SkillViewer = dynamic(() => import("@/components/domain/skill-viewer/SkillViewer"));
 
 function SetupCellBody({ cell, dark }: { cell: SetupCell; dark: boolean }) {
   if (cell.kind === "skill") return <SkillViewer skill={cell.skill} dark={dark} />;
@@ -20,6 +20,24 @@ function SetupCellBody({ cell, dark }: { cell: SetupCell; dark: boolean }) {
   return <CodeBlock value={cell.code} dark={dark} />;
 }
 
+function SetupCells({ setup, dark }: { setup: SetupCell[]; dark: boolean }) {
+  return setup.map((cell, i) => (
+    <section key={i} className="setup-cell">
+      {cell.explanation && <p>{cell.explanation}</p>}
+      <SetupCellBody cell={cell} dark={dark} />
+    </section>
+  ));
+}
+
+function DataFormats({ dataFormats }: { dataFormats: DataFormat[] }) {
+  return dataFormats.map((dataFormat, k) => (
+    <div key={k} className="setup-cell">
+      <p>{dataFormat.description}</p>
+      <DataFormatTable columns={dataFormat.columns} rows={dataFormat.rows} />
+    </div>
+  ));
+}
+
 type Props = PlotSectionData & {
   globalSetup: string;
   // Only section of its category: takes the category's heading level instead.
@@ -27,7 +45,16 @@ type Props = PlotSectionData & {
   expanded: boolean;
 };
 
-export default function PlotSection({ title, dataFormats, setup, examples, globalSetup, standalone, expanded }: Props) {
+export default function PlotSection({
+  title,
+  icon,
+  dataFormats,
+  setup,
+  examples,
+  globalSetup,
+  standalone,
+  expanded,
+}: Props) {
   const dark = useDarkMode();
   const runnable = (example: Example, key?: number) => (
     <RunnableCode
@@ -44,12 +71,7 @@ export default function PlotSection({ title, dataFormats, setup, examples, globa
   const heading = (
     <>
       <Heading id={sectionId(title)}>{title}</Heading>
-      {setup.map((cell, i) => (
-        <section key={i} className="setup-cell">
-          {cell.explanation && <p>{cell.explanation}</p>}
-          <SetupCellBody cell={cell} dark={dark} />
-        </section>
-      ))}
+      <SetupCells setup={setup} dark={dark} />
     </>
   );
   // Tools: no data format, every example shown.
@@ -67,19 +89,14 @@ export default function PlotSection({ title, dataFormats, setup, examples, globa
       <section className="data-format">
         <div className="setup-cell">
           <SubHeading>{dataFormats.length > 1 ? "Data formats" : "Data format"}</SubHeading>
-          {dataFormats.map((dataFormat, k) => (
-            <div key={k} className="setup-cell">
-              <p>{dataFormat.description}</p>
-              <DataFormatTable columns={dataFormat.columns} rows={dataFormat.rows} />
-            </div>
-          ))}
+          <DataFormats dataFormats={dataFormats} />
         </div>
         <div className="setup-cell">
           <SubHeading>Example</SubHeading>
           {runnable(examples[0])}
         </div>
       </section>
-      <MoreExamples title={title} count={examples.length - 1} expanded={expanded}>
+      <MoreExamples icon={icon} count={examples.length - 1} expanded={expanded}>
         {moreExamples}
       </MoreExamples>
     </>

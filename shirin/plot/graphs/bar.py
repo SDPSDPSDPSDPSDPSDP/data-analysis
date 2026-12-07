@@ -77,12 +77,12 @@ class BarPlotsMixin(BarDispatchMixin):
                 count as zero. `'month'` shows month ticks with a year row below. Needs `x`; not with
                 `sort`, `top_n` or `remainder`. **Options:** `'year'`, `'month'`, `'day'`. *Optional*.
         """
-        if (x is None) == (y is None):
+        axis_column = x if x is not None else y
+        if axis_column is None or (x is not None and y is not None):
             raise ValueError("bar needs exactly one of x or y.")
         vertical = x is not None
         x_axis_label, y_axis_label = count_axis_labels(value, vertical, x_axis_label, y_axis_label)
-        axis_column = x if vertical else y
-        descriptions = category_descriptions(df, axis_column, description) if description is not None else None  # type: ignore[arg-type]
+        descriptions = category_descriptions(df, axis_column, description) if description is not None else None
         common = dict(
             df=df,
             axis_column=axis_column,

@@ -1,7 +1,7 @@
-import Nav from "@/components/domain/Nav";
-import Playground from "@/components/domain/Playground";
+import Nav from "@/components/domain/nav/Nav";
+import Playground from "@/components/domain/playground/Playground";
 import type { Metadata } from "next";
-import { getCategories, getSetup } from "@/app/_lib/categories";
+import { getCategories, getNavCategories, getSetup } from "@/app/_lib/categories";
 
 export const metadata: Metadata = {
   title: "All examples",
@@ -9,11 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function All() {
-  const categories = getCategories();
   return (
     <>
-      <Nav categories={categories} />
-      <Playground title="All examples" setup={getSetup()} categories={categories} showSetup expanded={false} />
+      <Nav categories={getNavCategories()} />
+      <Playground title="All examples" setup={getSetup()} categories={getCategories()} showSetup expanded={false} />
     </>
   );
 }

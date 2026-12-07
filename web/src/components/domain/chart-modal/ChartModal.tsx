@@ -4,10 +4,11 @@ import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
-import IconButton from "@/components/ui/IconButton";
-import RunnableCode from "@/components/domain/RunnableCode";
-import SectionIcon from "@/components/domain/SectionIcon";
+import IconButton from "@/components/ui/icon-button/IconButton";
+import RunnableCode from "@/components/domain/runnable-code/RunnableCode";
+import SectionIcon from "@/components/domain/section-icon/SectionIcon";
 import { isModifiedClick } from "@/lib/isModifiedClick";
+import type { IconName } from "@/lib/sections";
 
 type Props = {
   title: string;
@@ -18,8 +19,8 @@ type Props = {
   card: HTMLElement;
   // Full page with this chart's examples.
   href: string;
-  // Section title, names the documentation button.
-  section: string;
+  // Section the chart belongs to, names the documentation button.
+  section: { title: string; icon: IconName };
   // Chart starts flying back: its card shows again underneath so the two crossfade.
   onReturn: () => void;
   onClose: () => void;
@@ -39,7 +40,7 @@ function aim(chart: HTMLElement, card: HTMLElement) {
 }
 
 // Plain clicks animate the modal out first; modified clicks open a new tab and the modal stays.
-function DocsLink({ href, section, onNavigate }: { href: string; section: string; onNavigate: () => void }) {
+function DocsLink({ href, section, onNavigate }: { href: string; section: Props["section"]; onNavigate: () => void }) {
   return (
     <Link
       href={href}
@@ -50,10 +51,10 @@ function DocsLink({ href, section, onNavigate }: { href: string; section: string
         onNavigate();
       }}
     >
-      <SectionIcon title={section} />
+      <SectionIcon icon={section.icon} />
       <span className="chart-modal-docs-text">
         <span className="chart-modal-docs-eyebrow">Documentation</span>
-        {section}
+        {section.title}
       </span>
     </Link>
   );

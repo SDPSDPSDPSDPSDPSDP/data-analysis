@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { sectionId } from "@/lib/sections";
-import SectionIcon from "@/components/domain/SectionIcon";
-import ThemeToggle from "@/components/domain/ThemeToggle";
+import { sectionId, type IconName } from "@/lib/sections";
+import SectionIcon from "@/components/domain/section-icon/SectionIcon";
+import ThemeToggle from "@/components/domain/theme-toggle/ThemeToggle";
 
-export type NavCategory = { title: string; sections: { title: string }[] };
+type NavItem = { title: string; icon: IconName };
+export type NavCategory = NavItem & { sections: NavItem[] };
 
 type Props = {
   categories: NavCategory[];
@@ -33,7 +34,7 @@ export default function Nav({ categories }: Props) {
             onMouseLeave={() => setDropdownClosed(false)}
           >
             <Link href={`/${sectionId(category.title)}`} className="nav-link">
-              <SectionIcon title={category.title} />
+              <SectionIcon icon={category.icon} />
               {category.title}
             </Link>
             {category.sections.length > 1 && (
@@ -48,7 +49,7 @@ export default function Nav({ categories }: Props) {
                       setDropdownClosed(true);
                     }}
                   >
-                    <SectionIcon title={section.title} />
+                    <SectionIcon icon={section.icon} />
                     {section.title}
                   </Link>
                 ))}

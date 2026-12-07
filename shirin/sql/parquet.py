@@ -3,17 +3,14 @@
 import os
 import sys
 import tempfile
-from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Optional
 
-import pyarrow as pa
-import pyarrow.parquet as pq
 from sqlalchemy import text
 from sqlalchemy.engine import Connection, CursorResult, Engine
 from tqdm import tqdm
 
-from .row_groups import RowGroupWriter, drain
+from .chunk_sink import ChunkSink
 
 PARQUET_CHUNK_ROWS = 20_000
 
@@ -26,32 +23,6 @@ def _execute_streaming(
     if params:
         return streaming.execute(text(sql_query), params)
     return streaming.exec_driver_sql(sql_query)
-
-
-def _rows_to_table(columns: list[str], rows: Sequence[Any]) -> pa.Table:
-    return pa.Table.from_arrays([pa.array(values) for values in zip(*rows)], names=columns)
-
-
-def _rows_to_typed_table(schema: pa.Schema, rows: Sequence[Any]) -> pa.Table:
-    """Build arrays with the fixed schema's types, skipping per-chunk type inference."""
-    arrays = [pa.array(values, type=field.type) for field, values in zip(schema, zip(*rows))]
-    return pa.Table.from_arrays(arrays, schema=schema)
-
-
-def _widen(schema: pa.Schema) -> pa.Schema:
-    """Arrow infers decimal precision per chunk; widen to the max so later chunks still fit."""
-    return pa.schema(
-        [
-            field.with_type(pa.decimal128(38, field.type.scale)) if pa.types.is_decimal(field.type) else field
-            for field in schema
-        ]
-    )
-
-
-def _spill(table: pa.Table, spill_dir: Path, index: int) -> Path:
-    path = spill_dir / f"{index}.parquet"
-    pq.write_table(table, path)
-    return path
 
 
 def _stream_to_parquet(
@@ -69,35 +40,18 @@ def _stream_to_parquet(
     """
     with engine.connect() as connection, tempfile.TemporaryDirectory(dir=output_path.parent) as spill_dir:
         result = _execute_streaming(connection, sql_query, params, chunk_rows)
-        columns = list(result.keys())
-        schema = pa.schema([(column, pa.null()) for column in columns])
-        spilled: list[Path] = []
-        writer: Optional[RowGroupWriter] = None
+        sink = ChunkSink(list(result.keys()), output_path, Path(spill_dir))
         # Piped to a log file, every redraw becomes a line; update once a minute there instead.
         interactive = sys.stderr.isatty()
         progress = tqdm(unit=" rows", desc="Fetching", mininterval=0.1 if interactive else 60, ascii=not interactive)
         try:
             for index, rows in enumerate(result.partitions()):
                 progress.update(len(rows))
-                if writer is not None:
-                    writer.write(_rows_to_typed_table(writer.schema, rows))
-                    continue
-                table = _rows_to_table(columns, rows)
-                spilled.append(_spill(table, Path(spill_dir), index))
-                schema = pa.unify_schemas([schema, table.schema], promote_options="permissive")
-                if any(pa.types.is_null(field.type) for field in schema):
-                    continue
-                writer = RowGroupWriter(output_path, _widen(schema))
-                drain(writer, spilled)
-            if writer is None:
-                # Result ended while some column was still all-NULL (or the result was empty).
-                writer = RowGroupWriter(output_path, _widen(schema))
-                drain(writer, spilled)
-            writer.flush()
+                sink.add(index, rows)
+            sink.finish()
         finally:
             progress.close()
-            if writer is not None:
-                writer.close()
+            sink.close()
 
 
 def query_to_parquet(

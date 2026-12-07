@@ -1,6 +1,6 @@
 "use client";
 
-import CopyButton from "@/components/ui/CopyButton";
+import CopyButton from "@/components/ui/copy-button/CopyButton";
 
 // Clipboards only reliably accept PNG, so vector images are rasterized at this scale.
 const RASTER_SCALE = 3;

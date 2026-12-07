@@ -4,9 +4,8 @@ from .categorical_options import (
     BarPlotOptions,
     CategoricalPlotOptions,
     CountPlotOptions,
-    NormalizedPlotOptions,
-    RemainderPlotOptions,
 )
+from .normalized_options import NormalizedPlotOptions, RemainderPlotOptions
 from .options import (
     HistogramOptions,
     LinePlotOptions,

@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import CodeBlock from "@/components/ui/CodeBlock";
-import PlotSection from "@/components/domain/PlotSection";
+import CodeBlock from "@/components/ui/code-block/CodeBlock";
+import PlotSection from "@/components/domain/plot-section/PlotSection";
 import { sectionId, type Category, type SetupCell } from "@/lib/sections";
 import { useDarkMode } from "@/lib/darkMode";
 import { useRevealOnScroll } from "@/lib/useRevealOnScroll";

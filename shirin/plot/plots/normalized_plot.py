@@ -11,7 +11,7 @@ from ..common.stacked_plots import largest_hue_first, sort_stacked_pivot
 from ..config import Marks
 from ..core import renderer
 from ..core.base_plot import AbstractPlot
-from ..core.categorical_options import NormalizedPlotOptions
+from ..core.normalized_options import NormalizedPlotOptions
 from .categorical_layout import create_sized_figure, format_period_axis, period_rows
 
 
@@ -65,7 +65,7 @@ class NormalizedPlot(AbstractPlot[NormalizedData]):
             create_sized_figure(self, data.df),
             df=data.shares,
             horizontal=not vertical,
-            colors=palette_colors(self._palette, data.shares.columns),  # type: ignore[arg-type]
+            colors=palette_colors(self._hue_palette, data.shares.columns),
             width=Marks.BAR_WIDTH if vertical else Marks.HORIZONTAL_BAR_WIDTH,
             split=self.options.split,
             row_colors=data.row_colors,
@@ -86,7 +86,7 @@ class NormalizedPlot(AbstractPlot[NormalizedData]):
             format_datalabels_stacked_normalized(
                 plot,
                 data.shares,
-                self._palette,  # type: ignore[arg-type]
+                self._hue_palette,
                 orientation=self.options.orientation,
                 suffix=self.options.suffix,
                 row_colors=None if data.row_colors is None else [front for front, _ in data.row_colors],

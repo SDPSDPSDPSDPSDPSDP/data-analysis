@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import { builtinRules } from "eslint/use-at-your-own-risk";
+import { restrictions } from "./eslint.restrictions.mjs";
 
 // Enforces the AGENTS.md hard rules that a linter can check.
 
@@ -70,48 +71,21 @@ export default defineConfig([
     },
   },
   {
-    // Env only via typed getters in src/lib/env.ts. middleware.js is bundled alone by Vercel Routing Middleware
-    // (not Next), so it reads its own env and checks it itself.
-    ignores: ["src/lib/env.ts", "middleware.js"],
-    rules: {
-      "no-restricted-properties": [
-        "error",
-        {
-          object: "process",
-          property: "env",
-          message: "Read env via the typed getters in src/lib/env.ts.",
-        },
-      ],
-    },
-  },
-  {
     // describe() wraps a whole suite; keep the per-function limit for app code.
+    // Tests are exempt from the file size, function length and params limits, same as ruff
+    // (AGENTS.md, src/fileSize.test.ts).
     files: ["**/*.test.ts", "**/*.test.tsx"],
-    rules: { "max-lines-per-function": "off" },
+    rules: {
+      "max-lines-per-function": "off",
+      "max-params": "off",
+      "max-lines": "off",
+      "size/max-lines-warn": "off",
+    },
   },
   {
     // Node CLI scripts (npm run <task>): stdout is their interface.
     files: ["scripts/**"],
     rules: { "no-console": "off" },
   },
-  {
-    files: ["src/components/ui/**"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["@/components/domain/*", "@/lib/data/*"],
-              message: "ui/ is dumb primitives only. No data or domain imports.",
-            },
-            {
-              group: ["@/lib/pyodide", "**/lib/pyodide"],
-              message: "ui/ is dumb primitives only. No Pyodide calls.",
-            },
-          ],
-        },
-      ],
-    },
-  },
+  ...restrictions,
 ]);

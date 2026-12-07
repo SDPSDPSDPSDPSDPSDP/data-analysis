@@ -54,3 +54,10 @@ repos:
         language: fail
         entry: DB changes go through Supabase MCP apply_migration, not migration files.
         files: ^supabase/|(^|/)migrations/.*\.sql$
+      - id: root-folders
+        name: root folders from allowlist (tests/test_root_folders.py)
+        language: system
+        # addopts cleared: skips coverage and report files, which only make sense for the full suite.
+        entry: uv run python -m pytest tests/test_root_folders.py -q -o addopts=
+        pass_filenames: false
+        always_run: true

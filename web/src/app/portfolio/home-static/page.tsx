@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import HomeGallery from "@/components/domain/HomeGallery";
-import { getCategories } from "@/app/_lib/categories";
+import HomeGallery from "@/components/domain/home-gallery/HomeGallery";
+import { getNavCategories } from "@/app/_lib/categories";
 import { getHomeCharts } from "@/app/_lib/homeCharts";
 import { STILL_PINNED, getPinnedCharts } from "../_lib/pinned";
 import "@/styles/portfolio.css";
@@ -18,7 +18,7 @@ export default function PortfolioHomeStatic() {
   return (
     <div className="portfolio-still">
       <HomeGallery
-        categories={getCategories()}
+        categories={getNavCategories()}
         charts={charts}
         showNav={false}
         pinned={getPinnedCharts(charts, STILL_PINNED)}

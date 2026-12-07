@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, X } from "lucide-react";
-import IconButton from "@/components/ui/IconButton";
+import IconButton from "@/components/ui/icon-button/IconButton";
 
 type State = "idle" | "copied" | "failed";
 

@@ -18,6 +18,7 @@ Two parts:
 Read docs before code, evaluate if needed to open depending on the user's request:
 
 - [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md) - Setup, tests, `shirin/` package layout, call flow.
+- [docs/ENFORCED-STANDARDS.md](docs/ENFORCED-STANDARDS.md) - Every rule linters, tests, pre-commit, CI and deny list check.
 - [docs/CODING-STANDARDS.md](docs/CODING-STANDARDS.md) - Python and web conventions, design tokens, folder structure.
 
 ---
@@ -42,7 +43,7 @@ Run from repo root unless noted. Locally, `uv` may fail with TLS UnknownIssuer b
 ## Hard Rules
 
 - **Reuse first:** Before writing new function, class, component, type or util: grep codebase for existing one. Extend it over writing parallel copy. Same 5+ lines of logic in 2+ places = extract. Applies to app code, not tests (explicit test setup beats shared helpers).
-- **Comments:** Inline comments only for non-obvious why (constraint, workaround, load-bearing order). Never restate what code does. Docstrings OK on modules and public functions/classes: state contract (purpose, inputs, raises), not mechanics.
+- **Comments:** Inline comments only for non-obvious why (constraint, workaround, load-bearing order). Never restate what code does. Docstrings OK on modules and public functions/classes: state contract (purpose, inputs, raises), not mechanics. Scheme spanning a module (key layout, state machine, multi-pass transform) = described once in module/class docstring.
 - **No emojis / em dashes:** Plain hyphens (-) only. Pre-commit hook `no-dashes-or-emojis` blocks them; `tests/test_text_chars.py` gates CI.
 - **Python 3.9 compatible:** No `X | Y` type unions at runtime, no `match`, no 3.10+ only stdlib APIs.
 - **Charts:** Own SVG renderer in `shirin/plot/svg/`. No matplotlib. Layout sizes in `plot/config/formatting.py`, never magic numbers in plot code.
@@ -52,6 +53,7 @@ Run from repo root unless noted. Locally, `uv` may fail with TLS UnknownIssuer b
 - **Web folders:** `web/src/` folders kebab-case, max 15 entries per folder (warn over 10). Route folders: one route root component, rest in `_components/`, `_hooks/`, `_lib/`. `components/ui|domain` hold only component folders (`kebab-name/KebabName.tsx`), one level of grouping allowed. Enforced by `web/src/folderStructure.test.ts`.
 - **File size:** Every source file, any language (Python, TS/JS, CSS, SQL, shell, ...): over 100 LOC warns, over 150 fails. LOC = non-blank, non-comment lines. Tests and generated files exempt. Split along responsibility, never raise the limit.
   - Enforced by `tests/test_file_size.py` and `web/src/fileSize.test.ts`; ESLint `max-lines` flags JS/TS in the editor.
+- **Enforced checks:** Full list of what linters, tests, pre-commit, CI and deny list check: [docs/ENFORCED-STANDARDS.md](docs/ENFORCED-STANDARDS.md). Config change for a real structural change (new root folder, new project kind) is OK; say so in the reply.
 - **Lint bans:** Custom bans live in `pyproject.toml` (`banned-api`, `per-file-ignores`) and `web/eslint.config.mjs` / `web/stylelint.config.mjs`. Never silence with `# noqa`, `eslint-disable` or by editing the ban list; fix the code or ask.
 - **Tests:** Behavior change in `shirin/` = new or updated pytest test in `tests/`. Bug fix = test that fails before fix. Pure refactor = existing tests stay green, no new ones needed.
 - **Builds:** Never run `next build` (corrupts `.next` if `next dev` runs). Verify in `web/`: `npm run typecheck`, `npm run lint`, `npm test`.
@@ -71,7 +73,7 @@ Run from repo root unless noted. Locally, `uv` may fail with TLS UnknownIssuer b
   - Never hardcode raw values (colors, pixels, padding). Use `var(--token)` defined in `:root` of `web/src/styles/global/colors.css` (colors) or `web/src/styles/global/tokens.css` (sizes, type, spacing, motion).
   - Text color: alpha white/black only (`rgba(0,0,0,0.87)`). No solid hex greys. New shade = new token in `colors.css`. Stylelint allows `color:` only `var(--text-*)`, token-derived `oklch(from var(--x) ...)`, `inherit`, `currentColor`, `transparent`.
   - Borders: avoid. Separate with spacing or background contrast. Stylelint warns (non-blocking); keep a border only when nothing else works.
-- **Fail hard:** No silent fallbacks. No empty fallback arrays/objects/dicts. No env var fallbacks (`process.env.X || 'val'`, `os.getenv("X", "val")`). Raise/throw immediately with clear message.
+- **Fail hard:** No silent fallbacks. No empty fallback arrays/objects/dicts. No env var fallbacks (`process.env.X || 'val'`, `os.getenv("X", "val")`). Raise/throw immediately with clear message. Default for field optional by contract only: TS `?? []`, Python `[] if x is None else x` (never `||` / `or`: they also swap valid `0`, `""`, `False`). Never to mask missing data.
 - **Config:** Hosts, URLs, credentials come from env vars / CI variables (e.g. `shirin` reads `DB2_*`). Never hardcode them.
 - **Server logs:** Routes/handlers log params + full stack trace on error. Never log secrets, tokens, passwords, personal data (names, emails, national IDs); log record IDs.
 - **Git:**

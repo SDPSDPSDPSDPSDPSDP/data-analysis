@@ -35,7 +35,8 @@ class Histogram(AbstractPlot[pd.DataFrame]):
     def transform(self, df: pd.DataFrame) -> pd.DataFrame:
         values = df[self.options.x]
         self._bins = self._calculate_bins(values)
-        self._is_year = not values.empty and _is_whole_numbers(values) and bool(values.between(*_YEAR_RANGE).all())
+        has_whole_numbers = not values.empty and _is_whole_numbers(values)
+        self._is_year = has_whole_numbers and bool(values.between(*_YEAR_RANGE).all())
         return self._resolve_hue_palette(df)
 
     def _calculate_bins(self, values: pd.Series) -> int:

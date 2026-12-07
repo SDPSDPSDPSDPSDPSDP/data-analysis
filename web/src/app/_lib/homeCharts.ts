@@ -38,6 +38,7 @@ export function getHomeCharts(): HomeChart[] {
             cardPreview: previewPath(cardCode),
             darkCardPreview: previewPath(withDarkMode(cardCode, true)),
             section: section.title,
+            sectionIcon: section.icon,
             category: category.title,
           };
         }),

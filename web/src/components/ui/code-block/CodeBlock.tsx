@@ -6,8 +6,8 @@ import { python } from "@codemirror/lang-python";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { oneDarkTheme } from "@codemirror/theme-one-dark";
 import { tags } from "@lezer/highlight";
-import CopyButton from "@/components/ui/CopyButton";
-import { colorSwatches } from "@/components/ui/colorSwatches";
+import CopyButton from "@/components/ui/copy-button/CopyButton";
+import { colorSwatches } from "@/components/ui/code-block/colorSwatches";
 
 // oneDark editor chrome in dark mode, default chrome in light; syntax colors come from --code-* tokens in colors.css.
 const highlightStyle = HighlightStyle.define([

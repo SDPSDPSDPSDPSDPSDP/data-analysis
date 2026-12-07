@@ -1,16 +1,17 @@
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import SectionIcon from "@/components/domain/SectionIcon";
+import SectionIcon from "@/components/domain/section-icon/SectionIcon";
+import type { IconName } from "@/lib/sections";
 
-type Props = { title: string; count: number; expanded: boolean; children: ReactNode };
+type Props = { icon: IconName; count: number; expanded: boolean; children: ReactNode };
 
-export default function MoreExamples({ title, count, expanded, children }: Props) {
+export default function MoreExamples({ icon, count, expanded, children }: Props) {
   if (expanded) return <div className="more-examples">{children}</div>;
   return (
     <details className="more-examples">
       <summary>
         <span className="more-examples-button">
-          <SectionIcon title={title} />
+          <SectionIcon icon={icon} />
           <span className="more-examples-closed">
             {count} more {count === 1 ? "example" : "examples"}
           </span>

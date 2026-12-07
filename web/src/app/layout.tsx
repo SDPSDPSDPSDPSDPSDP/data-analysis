@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
-import OverlayScrollbar from "@/components/ui/OverlayScrollbar";
+import OverlayScrollbar from "@/components/ui/overlay-scrollbar/OverlayScrollbar";
 import { STORAGE_KEY } from "@/lib/darkModeKey";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "@/styles/global/colors.css";

@@ -14,6 +14,21 @@ export type SetupCell =
   | { kind: "terminal"; explanation: string; code: string; chart: { light: string; dark: string } | null }
   | { kind: "skill"; explanation: string; code: string; skill: Skill };
 
+// lucide-react icon shown next to a category or section title. Plain names: icon components can't be passed from the server page.
+export type IconName =
+  | "ChartColumn"
+  | "ChartBarBig"
+  | "ChartArea"
+  | "ChartPie"
+  | "ChartLine"
+  | "ChartSpline"
+  | "ChartScatter"
+  | "Wrench"
+  | "Hash"
+  | "Sigma"
+  | "Database"
+  | "Bot";
+
 export type DataFormat = {
   description: string;
   columns: { name: string; role: string }[];
@@ -31,6 +46,7 @@ export type Example = {
 
 export type PlotSectionData = {
   title: string;
+  icon: IconName;
   dataFormats: DataFormat[];
   // Shown in the section and run before each of its examples, after the global setup.
   setup: SetupCell[];
@@ -53,10 +69,12 @@ export type HomeChart = {
   cardPreview: string;
   darkCardPreview: string;
   section: string;
+  sectionIcon: IconName;
   category: string;
 };
 
 export type Category = {
   title: string;
+  icon: IconName;
   sections: PlotSectionData[];
 };

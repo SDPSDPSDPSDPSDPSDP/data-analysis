@@ -6,7 +6,7 @@ import pandas as pd
 from ..common.colors import blend, palette_colors, resolve_palette
 from ..common.data_conversion import REMAINDER_LABEL, REMAINDER_SHARE_COL, fill_remainder
 from ..config.colors import REMAINDER_TINT
-from ..core.categorical_options import RemainderPlotOptions
+from ..core.normalized_options import RemainderPlotOptions
 from .normalized_plot import NormalizedData, NormalizedPlot
 
 

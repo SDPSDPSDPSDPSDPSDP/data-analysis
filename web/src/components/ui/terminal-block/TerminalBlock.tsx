@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import TerminalWindow from "@/components/ui/TerminalWindow";
+import TerminalWindow from "@/components/ui/terminal-window/TerminalWindow";
 import { charsPerStep, marker, parse, schedule, streamSteps } from "@/lib/terminalTranscript";
 import { useVisible } from "@/lib/useVisible";
 
@@ -26,7 +26,9 @@ export default function TerminalBlock({ transcript, chart }: Props) {
   useEffect(() => {
     if (!visible || step >= delays.length) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = setTimeout(() => setStep(reduced ? delays.length : step + 1), reduced ? 0 : delays[step]);
+    const nextStep = reduced ? delays.length : step + 1;
+    const delay = reduced ? 0 : delays[step];
+    const timer = setTimeout(() => setStep(nextStep), delay);
     return () => clearTimeout(timer);
   }, [visible, step, delays]);
 

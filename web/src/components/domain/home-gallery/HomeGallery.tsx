@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import Nav, { type NavCategory } from "@/components/domain/Nav";
-import ChartPreview from "@/components/domain/ChartPreview";
+import Nav, { type NavCategory } from "@/components/domain/nav/Nav";
+import ChartPreview from "@/components/domain/chart-preview/ChartPreview";
 import { useGalleryOrder } from "@/lib/domain/useGalleryOrder";
 import { sectionId, type HomeChart as Chart } from "@/lib/sections";
 import { SITE_NAME } from "@/lib/site";
@@ -11,7 +11,7 @@ import { useDarkMode } from "@/lib/darkMode";
 import { withDarkMode } from "@/lib/exampleSetup";
 
 // Code editor and Python runner load on first open, not with the gallery.
-const loadChartModal = () => import("@/components/domain/ChartModal");
+const loadChartModal = () => import("@/components/domain/chart-modal/ChartModal");
 const ChartModal = dynamic(loadChartModal, { ssr: false });
 
 type Props = {
@@ -92,7 +92,7 @@ export default function HomeGallery({
           preview={{ light: open.chart.preview, dark: open.chart.darkPreview }}
           card={open.card}
           href={`/all#${sectionId(open.chart.section)}`}
-          section={open.chart.section}
+          section={{ title: open.chart.section, icon: open.chart.sectionIcon }}
           // Other cards grow back while the chart flies, not after it lands.
           onReturn={() => {
             setOpen({ ...open, returning: true });

@@ -8,7 +8,7 @@ Code structure, design tokens and conventions for the `shirin` Python package an
 
 - **Layout:** Follow the layers in [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md#architecture). New chart = public method in `plot/graphs/`, Options dataclass in `plot/core/`, plot class in `plot/plots/`. Shared helpers go in `plot/common/`, constants and palettes in `plot/config/`.
 - **Options validation:** Validate user input in the Options dataclasses, not inside drawing code.
-- **Rendering:** Plots fill a `Chart` (`plot/svg/chart.py`) in data coordinates; only `plot/svg/` (`render.py` layout, `header.py`, `plot_body.py` data marks, `marks.py`) deals in points and SVG.
+- **Rendering:** Plots fill a `Chart` (`plot/svg/chart.py`) in data coordinates; only `plot/svg/` (`frame.py` layout, `render.py` SVG writer, `header.py`, `plot_body.py` data marks, `marks.py`) deals in points and SVG.
 - **Python version:** Code must run on Python 3.9 (CI matrix 3.9-3.13). No `X | Y` unions at runtime, no `match` statements.
 - **Number formatting:** Use `shirin/number_format.py` for Dutch formatting. Do not reformat numbers ad hoc.
 - **Tests:** One `tests/test_<module>.py` per area. Run with `uv run python -m pytest`.
@@ -20,7 +20,7 @@ Code structure, design tokens and conventions for the `shirin` Python package an
 - **`web/src/components/ui/`:** Domain-agnostic primitives (buttons, panes, tooltips). Controlled purely via generic props. Never import Pyodide or chart logic.
 - **`web/src/components/domain/`:** Feature components (playground, editor, chart output). Compose primitives from `web/src/components/ui/`.
 - **Python bridge:** `web/src/lib/pyodide.ts` is the only module that talks to `public/pyodide.worker.mjs`.
-- **Component Splitting & Co-location:** When a component grows, split sub-components into a kebab-case folder containing the parent and its children together:
+- **Component folders:** Every component lives in its own kebab-case folder named after it, with the PascalCase file inside (`web/src/components/ui/copy-button/CopyButton.tsx`, `web/src/components/domain/playground/Playground.tsx`). Import via that full path. When a component grows, put its sub-components in the same folder:
   ```
   playground/
     Playground.tsx

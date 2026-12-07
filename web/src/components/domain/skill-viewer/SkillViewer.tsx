@@ -5,9 +5,9 @@ import Markdown, { type Components } from "react-markdown";
 import { EditorView } from "@uiw/react-codemirror";
 import remarkGfm from "remark-gfm";
 import { FileText, ScrollText } from "lucide-react";
-import CodeBlock from "@/components/ui/CodeBlock";
-import LinkButton from "@/components/ui/LinkButton";
-import TerminalWindow from "@/components/ui/TerminalWindow";
+import CodeBlock from "@/components/ui/code-block/CodeBlock";
+import LinkButton from "@/components/ui/link-button/LinkButton";
+import TerminalWindow from "@/components/ui/terminal-window/TerminalWindow";
 import type { Skill } from "@/lib/sections";
 
 // Module level: a new array per render would reconfigure every CodeMirror.

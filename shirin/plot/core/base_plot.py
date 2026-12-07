@@ -79,6 +79,13 @@ class AbstractPlot(Generic[DataT]):
         plot.y.label, plot.y.sublabel = split_title(options.y_axis_label, "y_axis_label")
         format_optional_legend(plot, options.hue, options.legend, options.label_map)
 
+    @property
+    def _hue_palette(self) -> dict[Any, str]:
+        """Color per hue value; raises when read before _resolve_hue_palette set it for a hue plot."""
+        if self._palette is None:
+            raise RuntimeError(f"{type(self).__name__} has no hue palette: hue is None or not resolved yet.")
+        return self._palette
+
     def _resolve_hue_palette(self, df: pd.DataFrame, no_hue_color: Optional[str] = None) -> pd.DataFrame:
         """Set _color/_palette and stringify hue so it matches the (stringified) palette keys.
 

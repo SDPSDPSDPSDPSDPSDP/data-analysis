@@ -3,9 +3,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { load, run, type RunResult } from "@/lib/pyodide";
 import { DOC_TOOLTIP } from "@/lib/docTooltip";
-import CodeBlock from "@/components/ui/CodeBlock";
-import ErrorText from "@/components/ui/ErrorText";
-import CopyableImage from "@/components/ui/CopyableImage";
+import CodeBlock from "@/components/ui/code-block/CodeBlock";
+import ErrorText from "@/components/ui/error-text/ErrorText";
+import CopyableImage from "@/components/ui/copyable-image/CopyableImage";
 import { useVisible } from "@/lib/useVisible";
 import { useDarkMode } from "@/lib/darkMode";
 import { useHydrated } from "@/lib/useHydrated";

@@ -34,6 +34,7 @@ const config = {
     "declaration-property-unit-disallowed-list": {
       "/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)/": LENGTH_UNITS,
       "/^(font-size|line-height|border-radius)$/": LENGTH_UNITS,
+      "/^(transition|animation)/": ["ms", "s"],
     },
   },
   overrides: [
