@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PORTFOLIO_SCREENS } from "./screens";
-import "./portfolio.css";
+import { PORTFOLIO_SCREENS } from "./_lib/screens";
+import "@/styles/portfolio.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Portfolio" },

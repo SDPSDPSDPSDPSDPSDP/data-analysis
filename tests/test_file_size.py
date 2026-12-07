@@ -1,6 +1,6 @@
 """File size limit for source files in every language, repo-wide.
 
-Twin of `web/lib/fileSize.test.ts`: same languages, limits and exemptions,
+Twin of `web/src/fileSize.test.ts`: same languages, limits and exemptions,
 so a repo with only one of Python or Node still checks every file.
 Counts lines that are not blank and not comment lines. Over WARN_LOC warns, over MAX_LOC fails.
 Tests and generated files are exempt: tests keep explicit setup.

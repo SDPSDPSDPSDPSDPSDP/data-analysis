@@ -1,4 +1,4 @@
-/* Sizes, type, spacing, motion and layers. Colors live in globals.css. */
+/* Sizes, type, spacing, motion and layers. Colors live in colors.css. */
 :root {
   --glass-blur: 16px;
   --glass-saturate: 180%;

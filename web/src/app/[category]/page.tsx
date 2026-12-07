@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Nav from "@/components/domain/Nav";
 import Playground from "@/components/domain/Playground";
 import { sectionId } from "@/lib/sections";
-import { getCategories, getSetup } from "@/app/categories";
+import { getCategories, getSetup } from "@/app/_lib/categories";
 
 export function generateStaticParams() {
   return getCategories().map((category) => ({ category: sectionId(category.title) }));

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCategories } from "@/app/categories";
+import { getCategories } from "@/app/_lib/categories";
 import { sectionId } from "@/lib/sections";
 import { SITE_URL } from "@/lib/site";
 

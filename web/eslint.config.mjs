@@ -70,16 +70,16 @@ export default defineConfig([
     },
   },
   {
-    // Env only via typed getters in lib/env.ts. middleware.js is bundled alone by Vercel Routing Middleware
+    // Env only via typed getters in src/lib/env.ts. middleware.js is bundled alone by Vercel Routing Middleware
     // (not Next), so it reads its own env and checks it itself.
-    ignores: ["lib/env.ts", "middleware.js"],
+    ignores: ["src/lib/env.ts", "middleware.js"],
     rules: {
       "no-restricted-properties": [
         "error",
         {
           object: "process",
           property: "env",
-          message: "Read env via the typed getters in lib/env.ts.",
+          message: "Read env via the typed getters in src/lib/env.ts.",
         },
       ],
     },
@@ -95,7 +95,7 @@ export default defineConfig([
     rules: { "no-console": "off" },
   },
   {
-    files: ["components/ui/**"],
+    files: ["src/components/ui/**"],
     rules: {
       "no-restricted-imports": [
         "error",

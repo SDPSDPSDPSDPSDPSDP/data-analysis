@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import HomeGallery from "@/components/domain/HomeGallery";
-import { getCategories } from "@/app/categories";
-import { getHomeCharts } from "@/app/homeCharts";
-import { HOME_PINNED, getPinnedCharts } from "../pinned";
+import { getCategories } from "@/app/_lib/categories";
+import { getHomeCharts } from "@/app/_lib/homeCharts";
+import { HOME_PINNED, getPinnedCharts } from "../_lib/pinned";
 import DemoCursor from "./DemoCursor";
-import "../portfolio.css";
+import "@/styles/portfolio.css";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },

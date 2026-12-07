@@ -23,7 +23,7 @@ SKIP_DIRS = {
     "out",
     "build",
 }
-# Gitignored outputs at the repo root only: `web/lib/data/`-style dirs are source.
+# Gitignored outputs at the repo root only: `web/src/lib/data/`-style dirs are source.
 ROOT_SKIP_DIRS = {"data", "models", "plots"}
 SKIP_FILES = {"uv.lock", "package-lock.json"}
 # Rewritten by `next dev` with its own em dashes.

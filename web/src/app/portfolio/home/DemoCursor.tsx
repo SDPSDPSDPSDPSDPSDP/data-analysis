@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { runDemoCursor } from "./demoScript";
+import { runDemoCursor } from "./_lib/demoScript";
 
 /** Scripted arrow for portfolio recordings: hovers charts in a loop. */
 export default function DemoCursor() {

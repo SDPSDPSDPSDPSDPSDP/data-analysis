@@ -9,7 +9,7 @@ import { tags } from "@lezer/highlight";
 import CopyButton from "@/components/ui/CopyButton";
 import { colorSwatches } from "@/components/ui/colorSwatches";
 
-// oneDark editor chrome in dark mode, default chrome in light; syntax colors come from --code-* tokens in globals.css.
+// oneDark editor chrome in dark mode, default chrome in light; syntax colors come from --code-* tokens in colors.css.
 const highlightStyle = HighlightStyle.define([
   { tag: tags.keyword, color: "var(--code-keyword)" },
   { tag: [tags.name, tags.propertyName], color: "var(--code-name)" },

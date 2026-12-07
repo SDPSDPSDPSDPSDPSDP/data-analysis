@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/domain/Nav";
-import { getCategories } from "@/app/categories";
+import { getCategories } from "@/app/_lib/categories";
 
 export const metadata: Metadata = {
   title: "Page not found",

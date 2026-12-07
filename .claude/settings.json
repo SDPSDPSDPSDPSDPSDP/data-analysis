@@ -47,7 +47,7 @@
       "Read(**/.env.staging)",
       "Edit(uv.lock)",
       "Edit(web/package-lock.json)",
-      "Edit(web/lib/docstrings.json)",
+      "Edit(web/src/lib/docstrings.json)",
       "Edit(shirin/assets/fonts/**)",
       "Edit(web/public/shirin.whl)",
       "Edit(web/public/previews/**)",

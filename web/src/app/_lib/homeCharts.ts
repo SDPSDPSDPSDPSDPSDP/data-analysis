@@ -1,6 +1,6 @@
 import type { HomeChart } from "@/lib/sections";
 // Relative with extension: scripts/build-previews.mjs imports this file with plain Node, which knows no "@/" alias.
-import { exampleSetup, withDarkMode } from "../lib/exampleSetup.ts";
+import { exampleSetup, withDarkMode } from "../../lib/exampleSetup.ts";
 import { getCategories, getGlobalSetup } from "./categories.ts";
 import { previewCodes, previewPath } from "./exampleFiles.ts";
 

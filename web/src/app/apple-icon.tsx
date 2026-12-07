@@ -7,7 +7,7 @@ export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 // Rasterizes app/icon.svg so the favicon stays the single source of the mark's colors.
-const ICON_SRC = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), "app/icon.svg")).toString("base64")}`;
+const ICON_SRC = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), "src/app/icon.svg")).toString("base64")}`;
 
 // Full square: iOS rounds the corners itself, so fill behind icon.svg's rounded corners.
 export default function AppleIcon() {

@@ -1,6 +1,6 @@
 import type { Category, DataFormat, Example, PlotSectionData } from "@/lib/sections";
 // Relative with extension: scripts/build-previews.mjs imports this file with plain Node, which knows no "@/" alias.
-import { exampleSetup, withDarkMode } from "../lib/exampleSetup.ts";
+import { exampleSetup, withDarkMode } from "../../lib/exampleSetup.ts";
 import { BAR_COUNTED, BAR_VALUES, HISTOGRAM, PIE } from "./dataFormats.ts";
 import { LINE, SCATTER, TIME_DATES, TIME_VALUES } from "./xyDataFormats.ts";
 import { parseExamples, previewPath } from "./exampleFiles.ts";

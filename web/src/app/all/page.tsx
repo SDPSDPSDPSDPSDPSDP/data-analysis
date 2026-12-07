@@ -1,7 +1,7 @@
 import Nav from "@/components/domain/Nav";
 import Playground from "@/components/domain/Playground";
 import type { Metadata } from "next";
-import { getCategories, getSetup } from "@/app/categories";
+import { getCategories, getSetup } from "@/app/_lib/categories";
 
 export const metadata: Metadata = {
   title: "All examples",

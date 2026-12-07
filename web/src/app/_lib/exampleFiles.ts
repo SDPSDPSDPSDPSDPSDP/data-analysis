@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Example, Skill, SetupCell } from "@/lib/sections";
 // Relative with extension: scripts/build-previews.mjs imports this file with plain Node, which knows no "@/" alias.
-import { withDarkMode } from "../lib/exampleSetup.ts";
+import { withDarkMode } from "../../lib/exampleSetup.ts";
 
 // "# %% [setup] explanation" cells show their explanation and run before every example below them.
 // "# %% [terminal] explanation" cells show their explanation and a Claude Code transcript; they never run.
