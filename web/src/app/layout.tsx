@@ -27,14 +27,14 @@ import "@/styles/chart-modal/chart-modal.css";
 import "@/styles/chart-modal/chart-modal-docs.css";
 
 const futura = localFont({
-  src: "../public/fonts/FuturaND-Medium.woff2",
+  src: "../../public/fonts/FuturaND-Medium.woff2",
   variable: "--font-futura",
 });
 
 const satoshi = localFont({
   src: [
-    { path: "../public/fonts/Satoshi-Variable.woff2", weight: "300 900", style: "normal" },
-    { path: "../public/fonts/Satoshi-VariableItalic.woff2", weight: "300 900", style: "italic" },
+    { path: "../../public/fonts/Satoshi-Variable.woff2", weight: "300 900", style: "normal" },
+    { path: "../../public/fonts/Satoshi-VariableItalic.woff2", weight: "300 900", style: "italic" },
   ],
   variable: "--font-satoshi",
 });
