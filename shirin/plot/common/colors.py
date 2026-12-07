@@ -17,7 +17,8 @@ def to_rgb(color: str) -> RGB:
         digits = "".join(c * 2 for c in digits)
     if not re.fullmatch(r"[0-9a-fA-F]{6}", digits):
         raise ValueError(f"Color {color!r} must be a hex string like '#1a2b3c'")
-    return tuple(int(digits[i : i + 2], 16) / 255 for i in (0, 2, 4))  # type: ignore[return-value]
+    red, green, blue = (int(digits[i : i + 2], 16) / 255 for i in (0, 2, 4))
+    return red, green, blue
 
 
 def blend(start: str, end: str, t: float) -> str:

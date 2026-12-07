@@ -18,7 +18,6 @@ class TimeData:
     df: pd.DataFrame
     # Column plotted on y: the given y, or the row count per x.
     y: str
-    # Distinct x values, sorted.
     periods: pd.Series
 
 
@@ -30,15 +29,17 @@ class TimePlot(AbstractPlot[TimeData]):
         df = options.df.copy()
         if options.group_by is not None:
             df[options.x] = to_period_start(df[options.x], options.group_by)
-        if options.fill_missing_values is not None:
-            df = fill_missing_values_in_data(df, options.x, options.y, options.hue, options.fill_missing_values)  # type: ignore[arg-type]
+        # validate() already rejects fill_missing_values without y; the y check narrows the type.
+        if options.fill_missing_values is not None and options.y is not None:
+            df = fill_missing_values_in_data(df, options.x, options.y, options.hue, options.fill_missing_values)
         return df
 
     def transform(self, df: pd.DataFrame) -> TimeData:
         options = self.options
         df = self._resolve_hue_palette(df, no_hue_color=Colors.BLACK)
         y = options.y or COUNT_COL
-        if options.y is None or options.group_by is not None or options.cumulative:
+        needs_totals = options.y is None or options.group_by is not None or options.cumulative
+        if needs_totals:
             values = totals_per_x(df, options.x, options.y, options.hue, options.group_by)
             if options.cumulative:
                 values = values.groupby(level=options.hue).cumsum() if options.hue else values.cumsum()

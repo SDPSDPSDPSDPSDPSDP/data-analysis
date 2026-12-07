@@ -6,7 +6,7 @@ import pyarrow.parquet as pq
 import pytest
 from sqlalchemy.exc import OperationalError
 
-from shirin.sql import parquet, row_groups
+from shirin.sql import chunk_sink, parquet, row_groups
 
 
 def test_parquet_chunks_unify_schema(sqlite_engine, tmp_path) -> None:
@@ -20,9 +20,9 @@ def test_parquet_chunks_unify_schema(sqlite_engine, tmp_path) -> None:
 
 def test_parquet_spills_untyped_chunks_to_disk(sqlite_engine, tmp_path, monkeypatch) -> None:
     spilled_rows = []
-    spill = parquet._spill
+    spill = chunk_sink._spill
     monkeypatch.setattr(
-        parquet, "_spill", lambda table, *args: spilled_rows.append(table.num_rows) or spill(table, *args)
+        chunk_sink, "_spill", lambda table, *args: spilled_rows.append(table.num_rows) or spill(table, *args)
     )
     out = tmp_path / "out.parquet"
     parquet.query_to_parquet("SELECT * FROM t ORDER BY id", sqlite_engine, out, chunk_rows=1)
@@ -61,12 +61,12 @@ def test_parquet_all_null_column(sqlite_engine, tmp_path) -> None:
 
 def test_parquet_widens_decimals_across_chunks(sqlite_engine, tmp_path, monkeypatch) -> None:
     # SQLite has no DECIMAL type; turn its text into Decimals the way ibm_db returns them.
-    to_table, to_typed_table = parquet._rows_to_table, parquet._rows_to_typed_table
+    to_table, to_typed_table = chunk_sink._rows_to_table, chunk_sink._rows_to_typed_table
     monkeypatch.setattr(
-        parquet, "_rows_to_table", lambda columns, rows: to_table(columns, [(Decimal(value),) for (value,) in rows])
+        chunk_sink, "_rows_to_table", lambda columns, rows: to_table(columns, [(Decimal(value),) for (value,) in rows])
     )
     monkeypatch.setattr(
-        parquet,
+        chunk_sink,
         "_rows_to_typed_table",
         lambda schema, rows: to_typed_table(schema, [(Decimal(value),) for (value,) in rows]),
     )

@@ -1,6 +1,6 @@
 """File size limit for source files in every language, repo-wide.
 
-Twin of `web/lib/fileSize.test.ts`: same languages, limits and exemptions,
+Twin of `web/src/fileSize.test.ts`: same languages, limits and exemptions,
 so a repo with only one of Python or Node still checks every file.
 Counts lines that are not blank and not comment lines. Over WARN_LOC warns, over MAX_LOC fails.
 Tests and generated files are exempt: tests keep explicit setup.
@@ -15,10 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WARN_LOC = 100
 MAX_LOC = 150
-# Comment prefix per language. CSS stays on `//` `/*`: `#id` and `--token` are code there.
+# Comment prefixes per language; "/*" turns on block comment tracking. CSS has no line
+# comment: `#id`, `--token` and `* {` are code there.
 HASH = ("#",)
-C_STYLE = ("//", "/*", "*")
-SQL = ("--", "/*", "*")
+C_STYLE = ("//", "/*")
+CSS = ("/*",)
+SQL = ("--", "/*")
 COMMENT_PREFIXES = {
     **dict.fromkeys(["py", "pyi", "sh", "bash", "ps1", "r", "rb"], HASH),
     **dict.fromkeys(
@@ -31,7 +33,6 @@ COMMENT_PREFIXES = {
             "jsx",
             "mjs",
             "cjs",
-            "css",
             "scss",
             "go",
             "rs",
@@ -48,6 +49,7 @@ COMMENT_PREFIXES = {
         C_STYLE,
     ),
     **dict.fromkeys(["sql", "ddl"], SQL),
+    "css": CSS,
 }
 SKIP_DIRS = {
     ".git",
@@ -67,12 +69,23 @@ SKIP_DIRS = {
 # Gitignored outputs at the repo root only: nested `data/` dirs are source.
 ROOT_SKIP_DIRS = {"data", "models", "plots"}
 GENERATED = {"database.types.ts", "next-env.d.ts", "schema.sql"}
+# Reviewed files with no clean split: warning stays silent until the file grows past the LOC recorded here.
+# The MAX_LOC fail still applies. Project-specific entries, e.g. "api/app/routes.py": 112.
+ACCEPTED_WARN: dict[str, int] = {}
 TEST_FILE = re.compile(r"(^test_.*|.*_test|.*\.(test|spec))\.[^.]+$|^conftest\.py$")
 
 
 def count_loc(path: Path, prefixes: tuple[str, ...]) -> int:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return sum(1 for line in lines if line.strip() and not line.lstrip().startswith(prefixes))
+    loc, in_block = 0, False
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        opens = not in_block and "/*" in prefixes and line.startswith("/*")
+        if in_block or opens:
+            # ponytail: code after a closing */ on the same line is not counted.
+            in_block = "*/" not in (line[2:] if opens else line)
+        elif line and not line.startswith(prefixes):
+            loc += 1
+    return loc
 
 
 def source_files() -> list[tuple[Path, tuple[str, ...]]]:
@@ -94,6 +107,34 @@ def test_source_files_within_size_limit():
         name = path.relative_to(ROOT).as_posix()
         if loc > MAX_LOC:
             too_long.append(f"{name}: {loc} LOC")
-        elif loc > WARN_LOC:
+        elif loc > ACCEPTED_WARN.get(name, WARN_LOC):
             warnings.warn(f"{name}: {loc} LOC > {WARN_LOC}. Consider splitting.", stacklevel=1)
     assert not too_long, f"Files over {MAX_LOC} LOC, split them: {too_long}"
+
+
+def test_count_loc_skips_comments_not_code(tmp_path):
+    css = tmp_path / "a.css"
+    css.write_text(
+        """/* one
+ * two
+ */
+* { margin: 0; }
+
+/* x */
+.a {}
+""",
+        encoding="utf-8",
+    )
+    ts = tmp_path / "a.ts"
+    ts.write_text(
+        """// line
+/**
+ * doc
+ */
+const a = 1;
+""",
+        encoding="utf-8",
+    )
+
+    assert count_loc(css, CSS) == 2
+    assert count_loc(ts, C_STYLE) == 1

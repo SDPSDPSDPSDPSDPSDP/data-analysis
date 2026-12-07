@@ -29,6 +29,7 @@ def letter_spacing(size: float, bold: bool) -> float:
     return FontSizes.LARGE_LETTER_SPACING if is_large(size) else FontSizes.LETTER_SPACING
 
 
+@functools.lru_cache(maxsize=4096)
 def text_width(text: str, size: float, bold: bool = False) -> float:
     """Width in points. Always measured with Satoshi, so with font=None it is an estimate."""
     metrics = _metrics()["bold" if bold else "regular"]

@@ -44,16 +44,25 @@ line-length = 120
 extend-exclude = ["web/examples"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "W", "UP", "B", "ASYNC", "LOG", "G", "SIM", "RUF", "TID251", "C90", "INP001", "T20"]
+select = ["E", "F", "I", "N", "W", "UP", "B", "ASYNC", "LOG", "G", "SIM", "RUF", "TID251", "C90", "INP001", "T20", "PLR0915", "PLR1702"]
 ignore = ["E501"]
+# PLR1702 (nesting) is a preview rule; explicit-preview-rules keeps every other rule on stable behavior.
+preview = true
+explicit-preview-rules = true
 
 [tool.ruff.lint.mccabe]
 # Same limit as ESLint `complexity` in web/eslint.config.mjs.
 max-complexity = 15
 
+[tool.ruff.lint.pylint]
+# Same limits as ESLint max-depth. Ruff counts statements, not lines:
+# 50 statements approximates the 60 LOC per function rule.
+max-nested-blocks = 3
+max-statements = 50
+
 [tool.ruff.lint.per-file-ignores]
-# pytest collects tests/ by path, not as a package.
-"tests/**" = ["TID251", "INP001"]
+# pytest collects tests/ by path, not as a package. Tests exempt from the statements limit.
+"tests/**" = ["TID251", "INP001", "PLR0915"]
 # Standalone CLI scripts: stdout is their interface.
 "scripts/**" = ["INP001", "T20"]
 "web/scripts/**" = ["INP001", "T20"]

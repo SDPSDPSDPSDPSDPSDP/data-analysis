@@ -58,7 +58,7 @@ def layout(chart: Chart, color: Color) -> Frame:
     plot_left = Layout.PAD + y_label_width + y_ticks_space
     plot_h = chart.plot_height * PT_PER_INCH
     fixed_width = chart.width is not None
-    width = chart.width * PT_PER_INCH if fixed_width else plot_left + plot_h + Layout.PAD  # type: ignore[operator]
+    width = chart.width * PT_PER_INCH if chart.width is not None else plot_left + plot_h + Layout.PAD
     plot_w = width - plot_left - Layout.PAD
 
     header_rows, plot_top = build_header(chart, width - 2 * Layout.PAD, color)

@@ -5,7 +5,7 @@ package-lock.json
 next-env.d.ts
 out
 public
-lib/docstrings.json
+src/lib/docstrings.json
 *.md
 *.yml
 *.yaml

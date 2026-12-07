@@ -14,7 +14,7 @@ const config = {
     "color-named": ["never", { ignoreProperties: ["/^(-webkit-)?mask/"] }],
     // Media queries cannot read var(), so breakpoints stay in px.
     "unit-disallowed-list": ["px", { ignoreMediaFeatureNames: { px: ["/width$/", "/height$/"] } }],
-    // Text color only from text tokens (alpha white/black, --text-* in app/globals.css),
+    // Text color only from text tokens (alpha white/black, --text-* in src/styles/global/colors.css),
     // or ink derived from a token (contrast snap on a data-colored background).
     "declaration-property-value-allowed-list": {
       color: ["/^var\\(--text-[a-z-]+\\)$/", "/^oklch\\(\\s*from\\s+var\\(/", "inherit", "currentColor", "transparent"],
@@ -34,11 +34,12 @@ const config = {
     "declaration-property-unit-disallowed-list": {
       "/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)/": LENGTH_UNITS,
       "/^(font-size|line-height|border-radius)$/": LENGTH_UNITS,
+      "/^(transition|animation)/": ["ms", "s"],
     },
   },
   overrides: [
     {
-      files: ["app/globals.css", "app/tokens.css"],
+      files: ["src/styles/global/colors.css", "src/styles/global/tokens.css"],
       rules: {
         "color-no-hex": null,
         "unit-disallowed-list": null,

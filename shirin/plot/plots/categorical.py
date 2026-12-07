@@ -78,7 +78,7 @@ class StackableCategoricalPlot(AbstractPlot[CategoricalData]):
             chart,
             df=stacked,
             horizontal=horizontal,
-            colors=palette_colors(self._palette, stacked.columns),  # type: ignore[arg-type]
+            colors=palette_colors(self._hue_palette, stacked.columns),
             width=Marks.HORIZONTAL_BAR_WIDTH if horizontal else Marks.BAR_WIDTH,
             split=self.options.split,
         )
@@ -105,7 +105,7 @@ class StackableCategoricalPlot(AbstractPlot[CategoricalData]):
             format_datalabels_stacked(
                 plot,
                 stacked,
-                self._palette,  # type: ignore[arg-type]
+                self._hue_palette,
                 orientation=self.options.orientation,
                 suffix=self.options.suffix,
             )
